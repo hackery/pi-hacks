@@ -1,0 +1,13 @@
+[Unit]
+Description=Watches for a button press to do a clean shutdown
+After=network.target
+
+[Service]
+User=root
+Group=root
+ExecStart=/usr/local/bin/gpio-shutdown-manager.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+
